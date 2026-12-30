@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8fafc;
+  background: #080914;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { text-decoration: none; }
+::selection { background: rgba(167,139,250,.35); color: white; }
+.brand-mark { display:grid; height:36px; width:36px; place-items:center; border:1px solid rgba(196,181,253,.35); border-radius:12px; background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(59,130,246,.12)); color:#ddd6fe; font-family:Georgia,serif; font-size:21px; font-style:italic; }
+.nav-link { color:#a1a1b5; font-size:12px; font-weight:500; transition:color .2s ease; }
+.nav-link:hover { color:white; }
+.hero-shell { isolation:isolate; background:radial-gradient(ellipse at 50% 0%,rgba(54,39,105,.24),transparent 52%),#080914; }
+.mesh { position:absolute; pointer-events:none; filter:blur(75px); border-radius:9999px; opacity:.65; animation:drift 13s ease-in-out infinite alternate; }
+.mesh-one { width:420px;height:420px;top:12%;right:4%;background:rgba(111,62,220,.28); }
+.mesh-two { width:360px;height:360px;bottom:5%;left:12%;background:rgba(39,93,190,.16);animation-delay:-4s; }
+.mesh-three { width:240px;height:240px;top:40%;left:42%;background:rgba(177,67,177,.13);animation-delay:-7s; }
+.noise-layer { position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"); }
+.gradient-text { background:linear-gradient(105deg,#e9d5ff 4%,#a78bfa 38%,#7dd3fc 95%);-webkit-background-clip:text;background-clip:text;color:transparent; }
+.cta-button { display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(221,214,254,.35);border-radius:9999px;background:linear-gradient(105deg,#8b5cf6,#6366f1 55%,#4f8de8);padding:15px 23px;color:white;font-size:13px;font-weight:650;box-shadow:0 10px 35px rgba(109,75,220,.28),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease; }
+.cta-button:hover { transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 16px 45px rgba(109,75,220,.42),inset 0 1px 0 rgba(255,255,255,.3); }
+.cta-button:active,.cta-pressed { transform:scale(.97); }
+.art-ring { position:absolute;left:50%;top:43%;border:1px solid rgba(196,181,253,.18);border-radius:50%;transform:translate(-50%,-50%); }
+.ring-outer {width:82%;aspect-ratio:1;border-style:dashed;animation:spin 55s linear infinite;}
+.ring-middle {width:65%;aspect-ratio:1;border-color:rgba(125,211,252,.22);animation:spin 38s linear infinite reverse;}
+.ring-inner {width:48%;aspect-ratio:1;border-color:rgba(221,214,254,.28);box-shadow:0 0 50px rgba(139,92,246,.12);}
+.orbital {position:absolute;border:1px solid rgba(167,139,250,.16);border-radius:50%;pointer-events:none;}
+.orbital-a {inset:-8% -6%;transform:rotate(-24deg);}
+.orbital-b {inset:4% -12%;transform:rotate(28deg);}
+.float-card {animation:float 6s ease-in-out infinite;}
+.section-kicker {font-size:10px;font-weight:700;letter-spacing:.23em;color:#a78bfa;}
+.footer-heading {font-size:10px;font-weight:700;letter-spacing:.2em;color:#e2e8f0;}
+.footer-link {font-size:13px;color:#9293a7;transition:color .2s;}
+.footer-link:hover {color:white;}
+@keyframes spin {to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes drift {from{transform:translate3d(-12px,-8px,0) scale(.96)}to{transform:translate3d(22px,18px,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
